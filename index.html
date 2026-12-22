@@ -600,6 +600,25 @@ main#deck{position:static;transform:none;width:auto;height:auto;padding:0;overfl
 figure img{height:auto;max-height:420px}
 .view-counter{display:none!important}
 }
+/* 第 5 頁 QR 主卡：QR 放大填滿左半邊，標題／網址／按鈕移到 QR 下方一列 */
+.qr-card-hero{display:flex;flex-direction:column;align-items:center;text-align:center}
+.qr-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px}
+.qr-meta h3{margin:0}
+.qr-meta .btn{margin-top:0}
+@media (min-aspect-ratio:23/20){
+.qr-card-hero{padding:22px 24px 20px}
+.qr-card-hero img{width:512px}
+.qr-meta{margin-top:14px}
+/* 結尾頁三組 QR：在一屏三卡並列下放大，標題與網址字級不縮 */
+.qr-row-3 .qr-card{grid-template-columns:256px 1fr;column-gap:16px;padding:16px}
+.qr-row-3 .qr-card img{width:256px}
+}
+@media (max-aspect-ratio:23/20){
+.qr-card-hero img{width:min(300px,78vw)}
+.qr-meta{margin-top:14px;gap:10px 16px}
+.qr-row-3 .qr-card img{width:min(280px,78vw)}
+}
+@media print{.qr-card-hero img{width:min(512px,100%)}}
 </style>
 </head>
 <body>
@@ -731,11 +750,13 @@ figure img{height:auto;max-height:420px}
 <h2><span class="tseg">掃 QR 進場：</span><span class="tseg">App／網頁雙軌</span></h2>
 <p class="lede">兩條路都可以，選你 iPad 能走的那條，不要讓安裝卡住全場。</p>
 <div class="cols">
-<div class="qr-card">
+<div class="qr-card qr-card-hero">
 <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAFcAQAAAACsbTuBAAABzklEQVR4nO2bQY7DIAxF3x91T+5/u7kBPoFnYSA01UjdlEEToy4SeIsv1TLf4Mh5e9jX+ywknHDC/xnWGAeADjDFw/PSRpoTXgQXjwFI8m9RXNJlaS/NCa+CR9LwCsUxUfyytJvmhD8MP64TxRUPphebuonmhP8GluQVdx95409kJLwB3PLGiAO3A9A8s0JGwhvCdJ8JQPHrb1ryuonmhNfAD54yAw6Yooa9LG2jOeF1sI7z1yqUKFWA6bhjK80Jfx7udYrJwU1nnQIOKtWB4ip1G80Jr4G73xjuojgQpYpXxkz6jfvBPQaKe+UMhniNE9HxnLFxL/hBr1g17SYxBJTqpthcttGc8Bq41SmCFgPhOkxeXKW2aGlhs4nmhNfA/Qi0+42xxcQtG5MhyT3lZvDpOduFaz1Pw0bYpN+4Jcxwm+21npMzk7FxP7j/732MSeDcVmruKTeF5+auFiGmSCC9c2OFjIR3hOfmrrhMGda0EsAKGQnvBU/W4vkGdr6fTS+aMJEoInWYhkfNnsCEgdFCrIP5oCP7zO8Hv/R9AaD4BqFUAJPb4Z+VkfCusLUyhd6t0UyISVL7NuH4vIyE94Jfm8l/H/nNY8IJJwzwA5/YOCNV7xMQAAAAAElFTkSuQmCC" alt="Muse 入口 QR Code，連結到 muse.ai">
+<div class="qr-meta">
 <h3>Muse 入口</h3>
 <div class="url">https://muse.ai</div>
 <a class="btn" href="https://muse.ai" target="_blank" rel="noopener">點我開啟 Muse</a>
+</div>
 </div>
 <div>
 <ul class="points">
