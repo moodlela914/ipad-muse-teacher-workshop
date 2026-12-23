@@ -948,6 +948,72 @@ body.light .result-label{color:#fff}
 .slide.reading-result .result-bar{margin-top:24px;padding-top:20px}
 .slide.reading-result .result-bar .file-dl{padding:20px 22px}
 }
+/* 第 19 頁中場檢查點：5 分鐘全域倒數計時器（切頁不停止、時間到鈴聲響到關閉） */
+.timer-panel{display:flex;align-items:center;gap:36px;margin-top:4px;padding:20px 30px;border-radius:22px;border:1.5px solid color-mix(in srgb,var(--accent) 60%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--panel2) 85%,transparent),color-mix(in srgb,var(--bg2) 90%,transparent));box-shadow:var(--glow)}
+.timer-main{min-width:0}
+.timer-label{font-size:19px;font-weight:900;letter-spacing:.22em;color:var(--cyan)}
+.timer-display{font-size:108px;font-weight:900;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.02em;text-shadow:0 0 26px rgba(139,92,246,.55)}
+body.light .timer-display{text-shadow:0 0 18px rgba(124,58,237,.35)}
+.timer-display.urgent{color:var(--pink)}
+.timer-bar{height:10px;border-radius:999px;background:color-mix(in srgb,var(--line) 55%,transparent);overflow:hidden;margin-top:10px;width:min(430px,100%)}
+.timer-bar i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--cyan));transition:width .25s linear}
+.timer-side{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:14px;min-width:0}
+.timer-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+.timer-btn{min-height:68px;min-width:148px;padding:.7rem 1.6rem;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-size:24px;font-weight:900;touch-action:manipulation}
+.timer-btn.primary{background:linear-gradient(120deg,var(--accent),#9333ea);color:#fff;border-color:transparent;box-shadow:0 0 20px rgba(139,92,246,.5)}
+.timer-btn:hover:not(:disabled){border-color:var(--accent);box-shadow:var(--glow)}
+.timer-btn:active:not(:disabled){transform:translateY(1px)}
+.timer-btn:disabled{opacity:.35;cursor:not-allowed}
+.timer-hint{margin:0;font-size:19px;line-height:1.55;color:var(--muted);text-align:right}
+.timer-capsule{position:fixed;left:var(--pnav-right,18px);bottom:var(--pnav-bottom,18px);z-index:57;display:none;align-items:center;gap:10px;min-height:56px;padding:.55rem 1.15rem;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--accent) 65%,var(--line));background:color-mix(in srgb,var(--panel) 86%,transparent);backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);color:var(--ink);font-weight:900;font-size:19px;box-shadow:0 14px 38px rgba(10,2,40,.45),0 0 0 1px rgba(168,85,247,.25),0 0 26px rgba(139,92,246,.35);touch-action:manipulation;white-space:nowrap}
+body.light .timer-capsule{background:color-mix(in srgb,#ffffff 86%,transparent);box-shadow:0 14px 34px rgba(76,29,149,.28),0 0 0 1px rgba(124,58,237,.22),0 0 22px rgba(124,58,237,.28)}
+.timer-capsule.show{display:inline-flex}
+.timer-capsule svg{width:22px;height:22px;color:var(--cyan);flex:none}
+.timer-capsule .tc-time{font-variant-numeric:tabular-nums;font-size:21px}
+.timer-capsule .tc-hint{font-size:14.5px;color:var(--muted);font-weight:800}
+.timer-capsule.urgent{border-color:var(--pink)}
+.timer-capsule.urgent .tc-time{color:var(--pink)}
+.timer-capsule:hover{border-color:var(--accent)}
+.timer-alert{position:fixed;top:calc(var(--topbar-h,56px) + 16px);left:50%;transform:translate(-50%,-16px);z-index:95;display:none;align-items:center;gap:20px;width:min(640px,calc(100vw - 24px));padding:20px 24px;border-radius:24px;border:2px solid var(--pink);background:linear-gradient(120deg,color-mix(in srgb,var(--panel) 95%,transparent),color-mix(in srgb,var(--bg2) 96%,transparent));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(10,2,40,.55),0 0 0 1px rgba(244,114,182,.35),0 0 38px rgba(244,114,182,.45);opacity:0;transition:opacity .25s ease,transform .25s ease}
+.timer-alert.show{display:flex;opacity:1;transform:translate(-50%,0);animation:timer-pulse 1s ease-in-out infinite}
+@keyframes timer-pulse{0%,100%{box-shadow:0 24px 60px rgba(10,2,40,.55),0 0 0 1px rgba(244,114,182,.35),0 0 30px rgba(244,114,182,.4)}50%{box-shadow:0 24px 60px rgba(10,2,40,.55),0 0 0 2px rgba(244,114,182,.6),0 0 58px rgba(244,114,182,.75)}}
+.timer-alert .ta-icon{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:color-mix(in srgb,var(--pink) 16%,transparent);color:var(--pink)}
+.timer-alert .ta-icon svg{width:36px;height:36px}
+.timer-alert .ta-text{flex:1;min-width:0}
+.timer-alert .ta-title{font-size:34px;font-weight:900;color:var(--ink);line-height:1.2}
+.timer-alert .ta-sub{font-size:17px;color:var(--muted);margin-top:4px;line-height:1.5}
+.timer-alert .ta-close{min-height:60px;padding:.7rem 1.5rem;border-radius:999px;border:none;background:linear-gradient(120deg,#db2777,var(--accent));color:#fff;font-size:21px;font-weight:900;flex:none;box-shadow:0 0 22px rgba(219,39,119,.5);touch-action:manipulation;white-space:nowrap}
+.timer-alert .ta-close:hover{filter:brightness(1.1)}
+@media (min-aspect-ratio:23/20){
+.slide.checkpoint .meta{margin-bottom:12px}
+.slide.checkpoint h2{margin-bottom:14px}
+.slide.checkpoint .grid{gap:36px;margin-top:22px}
+.slide.checkpoint .card h3{font-size:29px}
+.slide.checkpoint .card p{font-size:23px}
+.slide.checkpoint .callout{font-size:24px;margin-top:20px;padding-top:16px}
+.slide.checkpoint .result-bar{margin-top:16px;padding-top:14px}
+}
+@media (max-aspect-ratio:23/20){
+.timer-panel{flex-wrap:wrap;gap:16px 22px;padding:18px 20px}
+.timer-display{font-size:76px}
+.timer-label{font-size:16px}
+.timer-side{margin-left:0;align-items:stretch;width:100%}
+.timer-btns{justify-content:stretch}
+.timer-btn{flex:1 1 0;min-width:0;min-height:58px;font-size:20px;padding:.6rem .8rem}
+.timer-hint{text-align:left;font-size:16.5px}
+}
+@media (max-width:640px){
+.timer-capsule{left:12px;bottom:calc(var(--pnav-bottom,14px) + 78px);min-height:52px;font-size:17px;padding:.5rem 1rem}
+.timer-capsule .tc-hint{display:none}
+.timer-alert{gap:14px;padding:16px 18px}
+.timer-alert .ta-icon{width:52px;height:52px}
+.timer-alert .ta-icon svg{width:30px;height:30px}
+.timer-alert .ta-title{font-size:26px}
+.timer-alert .ta-sub{font-size:15px}
+.timer-alert .ta-close{min-height:54px;font-size:19px;padding:.6rem 1.1rem}
+}
+@media (prefers-reduced-motion:reduce){.timer-alert.show{animation:none}.timer-alert{transition:none}.timer-bar i{transition:none}.timer-btn:active:not(:disabled){transform:none}}
+@media print{.timer-panel,.timer-capsule,.timer-alert{display:none!important}}
 </style>
 </head>
 <body>
@@ -981,6 +1047,15 @@ body.light .result-label{color:#fff}
  <span id="pageNum" aria-live="polite">1 / 36</span>
  <button class="nav-btn primary" id="nextBtn" type="button" aria-label="下一頁">下一頁 →</button>
 </nav>
+<button class="timer-capsule" id="timerCapsule" type="button" aria-label="倒數計時進行中，點我回第 19 頁">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+ <span class="tc-state" id="timerCapsuleState">倒數中</span><span class="tc-time" id="timerCapsuleTime">5:00</span><span class="tc-hint">點我回第 19 頁</span>
+</button>
+<div class="timer-alert" id="timerAlert" role="alert" aria-live="assertive">
+ <span class="ta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+ <div class="ta-text"><div class="ta-title">時間到！</div><div class="ta-sub">中場檢查點 5 分鐘結束，鈴聲會一直響到你關閉為止。</div></div>
+ <button class="ta-close" id="timerCloseBtn" type="button">關閉鈴聲</button>
+</div>
 <main id="deck">
 
 <section class="slide" data-note="開場 2 分鐘：歡迎進學國小老師。先呼應百年森林小學、1919 年於海東書院創校、學校願景「健康、學力、宏觀、惜緣」，以及「秋楓沐學」教師專業成長基地；說明今天不是聽演講，而是每個人都要在 iPad 上做出能回到美麗人生校訂課程使用的成品。提醒 iPad 先充電、連上 Wi-Fi，準備一頁教材或校園老樹照片，不要帶學生個資。資料來源：115 學年度課程願景、臺南市政府百週年校慶與秋楓沐學啟用報導、學美．美學案例（連結見結尾頁）。頂欄瀏覽計數器在發布前的私人預覽開啟時也會累計人次。">
@@ -1450,9 +1525,24 @@ body.light .result-label{color:#fff}
  </div>
 </section>
 
-<section class="slide sparse has-result" data-note="中場檢查點 5 分鐘：夥伴互看成品 2 分鐘，排解卡點 3 分鐘；時間不足時先縮短互看，不要刪掉卡點排解。常見：登入失敗改網頁版、安裝被擋用 Safari、網路慢先做文字任務、額度不足先看不做。 成果就在本頁點開。">
+<section class="slide sparse has-result checkpoint" data-note="中場檢查點 5 分鐘：夥伴互看成品 2 分鐘，排解卡點 3 分鐘；時間不足時先縮短互看，不要刪掉卡點排解。常見：登入失敗改網頁版、安裝被擋用 Safari、網路慢先做文字任務、額度不足先看不做。計時器用法：按「開始」啟動本頁 5 分鐘倒數，切換頁面不會停止，左下角膠囊顯示剩餘時間、點膠囊回本頁；時間到鈴聲會一直響，按「關閉鈴聲」才停（不受音效開關影響），暫停可續跑、重設回 5:00。 成果就在本頁點開。">
  <div class="meta"><span class="tag time">5 分鐘</span><span class="tag stage">中場檢查點</span></div>
  <h2><span class="tseg">中場檢查點：</span><span class="tseg">互看成品、排解卡點</span></h2>
+ <div class="timer-panel" aria-label="5 分鐘倒數計時器">
+  <div class="timer-main">
+   <div class="timer-label">倒數計時</div>
+   <div class="timer-display" id="timerDisplay">5:00</div>
+   <div class="timer-bar" aria-hidden="true"><i id="timerBarFill"></i></div>
+  </div>
+  <div class="timer-side">
+   <div class="timer-btns">
+    <button class="timer-btn primary" id="timerStartBtn" type="button">開始</button>
+    <button class="timer-btn" id="timerPauseBtn" type="button" disabled>暫停</button>
+    <button class="timer-btn" id="timerResetBtn" type="button">重設</button>
+   </div>
+   <p class="timer-hint">啟動後切換頁面照常倒數，左下角顯示剩餘時間；時間到鈴聲響到你關閉為止。</p>
+  </div>
+ </div>
  <div class="grid">
   <div class="card"><h3>夥伴互看（2 分鐘）</h3><p>把你的成品給旁邊老師看，說一句：這能用在哪一堂課？</p></div>
   <div class="card"><h3>登入／安裝卡住</h3><p>改走 Safari 網頁版 muse.ai，不用等 App 裝好。</p></div>
@@ -2169,7 +2259,10 @@ function fitSlide(){
 function clearPageNav(inner,scale){
  var nav=document.getElementById("pageNav");if(!nav)return;
  var nr=nav.getBoundingClientRect();if(!nr.width||!nr.height)return;
- var pad=10,shift=0;
+ /* 倒數膠囊（左下）顯示時一併避讓，避免壓住底部內容 */
+ var obstacles=[nr],cap=document.getElementById("timerCapsule");
+ if(cap&&cap.classList.contains("show")){var cr=cap.getBoundingClientRect();if(cr.width&&cr.height)obstacles.push(cr);}
+ var pad=10,shift=0,hitObs=null;
  function apply(){
   var t="";
   if(shift>0)t+="translateY("+(-shift/stageScale)+"px) ";
@@ -2180,14 +2273,18 @@ function clearPageNav(inner,scale){
   var els=inner.querySelectorAll("h1,h2,h3,h4,p,li,td,th,img,button,a,figcaption,span,strong,.feat-line,.mock-body,.source-note,.callout,.local-strip,.qr-card,.prompt-head,.result-bar,.appendix-row,.video-foot,.meta");
   for(var i=0;i<els.length;i++){
    var r=els[i].getBoundingClientRect();
-   if(r.width&&r.height&&r.bottom>nr.top-pad&&r.top<nr.bottom&&r.right>nr.left-pad&&r.left<nr.right)return r;
+   if(!r.width||!r.height)continue;
+   for(var j=0;j<obstacles.length;j++){
+    var o=obstacles[j];
+    if(r.bottom>o.top-pad&&r.top<o.bottom&&r.right>o.left-pad&&r.left<o.right){hitObs=o;return r;}
+   }
   }
   return null;
  }
  var r=hit();if(!r)return;
  var deck=document.getElementById("deck").getBoundingClientRect();
  var maxShift=Math.max(0,inner.getBoundingClientRect().top-deck.top-12*stageScale);
- shift=Math.min(r.bottom-(nr.top-pad),maxShift);
+ shift=Math.min(r.bottom-((hitObs?hitObs.top:nr.top)-pad),maxShift);
  if(shift>0)apply();
  var guard=0;
  while(hit()&&guard<10){scale*=.96;guard++;apply();}
@@ -2472,6 +2569,138 @@ document.querySelectorAll("[data-result-html]").forEach(function(btn){
    btn.getAttribute("data-eyebrow")||"✦ 成品示意 ✦",btn.getAttribute("data-hint")||"",btn);
  });
 });
+/* ===== 第 19 頁 5 分鐘全域倒數計時器 =====
+   以結束時間戳計算剩餘秒數：切換頁面、切分頁或背景節流都不停止、不漂移。
+   鈴聲用獨立 AudioContext（不受翻頁音效開關影響），按「開始」時授權解鎖，
+   時間到循環響鈴＋顯示提示條，直到按「關閉鈴聲」才停。 */
+var TIMER_TOTAL_MS=5*60*1000,TIMER_PAGE=18;
+var timerState="idle",timerRemainMs=TIMER_TOTAL_MS,timerEndAt=0,timerTickId=null;
+var bellCtx=null,bellId=null,bellStrikes=0,bellFlip=false;
+var timerDisplay=document.getElementById("timerDisplay"),timerBarFill=document.getElementById("timerBarFill");
+var timerStartBtn=document.getElementById("timerStartBtn"),timerPauseBtn=document.getElementById("timerPauseBtn"),
+    timerResetBtn=document.getElementById("timerResetBtn");
+var timerCapsule=document.getElementById("timerCapsule"),timerCapsuleTime=document.getElementById("timerCapsuleTime"),
+    timerCapsuleState=document.getElementById("timerCapsuleState");
+var timerAlert=document.getElementById("timerAlert"),timerCloseBtn=document.getElementById("timerCloseBtn");
+function fmtTimer(ms){
+ var s=Math.max(0,Math.ceil(ms/1000));
+ return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);
+}
+function renderTimer(){
+ var label=fmtTimer(timerRemainMs);
+ var urgent=(timerState==="running"||timerState==="paused")&&timerRemainMs<=30000;
+ timerDisplay.textContent=label;
+ timerDisplay.classList.toggle("urgent",urgent||timerState==="ringing");
+ timerBarFill.style.width=(timerRemainMs/TIMER_TOTAL_MS*100)+"%";
+ timerCapsuleTime.textContent=label;
+ timerCapsuleState.textContent=timerState==="paused"?"已暫停":"倒數中";
+ timerCapsule.classList.toggle("show",timerState==="running"||timerState==="paused");
+ timerCapsule.classList.toggle("urgent",urgent);
+ timerCapsule.setAttribute("aria-label",(timerState==="paused"?"倒數計時已暫停，剩餘 ":"倒數計時進行中，剩餘 ")+label+"，點我回第 19 頁");
+ timerStartBtn.disabled=timerState==="running"||timerState==="ringing";
+ timerStartBtn.textContent=timerState==="paused"?"繼續":"開始";
+ timerPauseBtn.disabled=timerState!=="running";
+}
+function refitTimer(){fitTitle();fitSlide();}
+function unlockBell(){
+ try{
+  bellCtx=bellCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(bellCtx.state==="suspended")bellCtx.resume();
+  var o=bellCtx.createOscillator(),g=bellCtx.createGain();
+  g.gain.value=0;o.connect(g);g.connect(bellCtx.destination);
+  o.start();o.stop(bellCtx.currentTime+.05);
+ }catch(e){}
+}
+function bellStrike(){
+ if(!bellCtx)return;
+ try{
+  if(bellCtx.state==="suspended")bellCtx.resume();
+  var t=bellCtx.currentTime,f=bellFlip?1174.66:1567.98;
+  bellFlip=!bellFlip;
+  [[f,.22],[f*2.02,.07],[f*2.94,.03]].forEach(function(p){
+   var o=bellCtx.createOscillator(),g=bellCtx.createGain();
+   o.type="sine";o.frequency.value=p[0];
+   g.gain.setValueAtTime(p[1],t);
+   g.gain.exponentialRampToValueAtTime(.0001,t+.85);
+   o.connect(g);g.connect(bellCtx.destination);
+   o.start(t);o.stop(t+.9);
+  });
+  bellStrikes++;
+ }catch(e){}
+}
+function startBell(){stopBell();bellFlip=false;bellStrike();bellId=setInterval(bellStrike,900);}
+function stopBell(){if(bellId){clearInterval(bellId);bellId=null;}}
+function tickTimer(){
+ timerRemainMs=Math.max(0,timerEndAt-Date.now());
+ if(timerRemainMs<=0){finishTimer();return;}
+ renderTimer();
+}
+function startTimer(){
+ if(timerState==="running"||timerState==="ringing")return;
+ unlockBell();
+ if(timerRemainMs<=0)timerRemainMs=TIMER_TOTAL_MS;
+ timerState="running";
+ timerEndAt=Date.now()+timerRemainMs;
+ if(timerTickId)clearInterval(timerTickId);
+ timerTickId=setInterval(tickTimer,200);
+ tickTimer();refitTimer();
+}
+function pauseTimer(){
+ if(timerState!=="running")return;
+ timerRemainMs=Math.max(0,timerEndAt-Date.now());
+ timerState="paused";
+ if(timerTickId){clearInterval(timerTickId);timerTickId=null;}
+ renderTimer();refitTimer();
+}
+function resetTimer(){
+ stopBell();
+ if(timerTickId){clearInterval(timerTickId);timerTickId=null;}
+ timerState="idle";timerRemainMs=TIMER_TOTAL_MS;
+ timerAlert.classList.remove("show");
+ renderTimer();refitTimer();
+}
+function finishTimer(){
+ if(timerTickId){clearInterval(timerTickId);timerTickId=null;}
+ timerState="ringing";timerRemainMs=0;
+ renderTimer();
+ timerAlert.classList.add("show");
+ startBell();refitTimer();
+ try{timerCloseBtn.focus();}catch(e){}
+}
+function closeTimerAlert(){
+ if(timerState!=="ringing")return;
+ stopBell();
+ timerAlert.classList.remove("show");
+ timerState="idle";timerRemainMs=TIMER_TOTAL_MS;
+ renderTimer();refitTimer();
+}
+timerStartBtn.addEventListener("click",function(){startTimer();timerStartBtn.blur();});
+timerPauseBtn.addEventListener("click",function(){pauseTimer();timerPauseBtn.blur();});
+timerResetBtn.addEventListener("click",function(){resetTimer();timerResetBtn.blur();});
+timerCloseBtn.addEventListener("click",function(){closeTimerAlert();timerCloseBtn.blur();});
+timerCapsule.addEventListener("click",function(){go(TIMER_PAGE);timerCapsule.blur();});
+document.addEventListener("visibilitychange",function(){
+ if(document.hidden)return;
+ if(timerState==="running")tickTimer();
+ else if(timerState==="ringing"&&bellCtx&&bellCtx.state==="suspended")bellCtx.resume();
+});
+renderTimer();
+/* 驗收探針：讀取計時狀態／加速倒數（正式版維持 5 分鐘） */
+window.__checkpointTimer={
+ start:startTimer,pause:pauseTimer,reset:resetTimer,close:closeTimerAlert,
+ setRemaining:function(sec){
+  timerRemainMs=Math.max(0,sec*1000);
+  if(timerState==="running")timerEndAt=Date.now()+timerRemainMs;
+  renderTimer();
+ },
+ state:function(){
+  return{state:timerState,remainMs:timerRemainMs,display:timerDisplay.textContent,
+   capsuleVisible:timerCapsule.classList.contains("show"),
+   capsuleText:timerCapsuleTime.textContent,
+   alertVisible:timerAlert.classList.contains("show"),
+   bellStrikes:bellStrikes,audioState:bellCtx?bellCtx.state:null,page:idx+1};
+ }
+};
 layout();render();
 (function counter(){
  var el=document.getElementById("viewCount");
