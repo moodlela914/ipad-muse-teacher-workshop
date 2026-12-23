@@ -302,6 +302,7 @@ th{background:color-mix(in srgb,var(--panel2) 72%,transparent)}
 .mock-body p{margin:.35em 0}
 .appendix-h3{font-size:28px}
 .controls{position:static;height:auto;flex-wrap:nowrap;justify-content:flex-end;gap:.45rem;padding:0;background:transparent;border:none;backdrop-filter:none}
+#tocBtn{margin-left:auto}
 .nav-btn{min-height:38px;min-width:0;font-size:15px;padding:.38rem .85rem}
 #pageNum{font-size:15.5px;min-width:3.6rem}
 .controls select{min-height:38px;font-size:15px;padding:.35rem .6rem;max-width:154px}
@@ -938,7 +939,6 @@ body.light .result-label{color:#fff}
 <div id="progress" aria-hidden="true"></div>
 <header class="topbar">
 <div class="brand"><span class="flame">紅焰教學</span>｜進學專場・Muse</div>
-<button class="chip-btn" id="tocBtn" aria-label="目錄（M 鍵）">目錄</button>
 <span class="view-counter" role="status" aria-label="網頁瀏覽人次"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>瀏覽</span><b id="viewCount">—</b><span>人次</span></span>
 <button class="chip-btn" id="notesBtn" aria-label="講者備忘（N 鍵）">講者備忘</button>
 <div class="spacer"></div>
@@ -961,6 +961,7 @@ body.light .result-label{color:#fff}
  <button class="nav-btn" id="themeBtn" type="button" aria-label="切換日夜模式">日／夜</button>
  <button class="nav-btn" id="soundBtn" type="button" aria-label="切換翻頁音效" aria-pressed="false">音效：關</button>
  <button class="nav-btn" id="fsBtn" type="button" aria-label="全螢幕">全螢幕</button>
+ <button class="nav-btn" id="tocBtn" type="button" aria-label="目錄（M 鍵）">目錄</button>
 </nav>
 </header>
 <main id="deck">
@@ -2235,14 +2236,7 @@ document.addEventListener("keydown",function(e){
  else if(e.key==="n"||e.key==="N")notes.classList.toggle("open");
  else if(e.key==="m"||e.key==="M")openToc();
 });
-var touchX=null;
-document.addEventListener("touchstart",function(e){touchX=e.changedTouches[0].clientX;},{passive:true});
-document.addEventListener("touchend",function(e){
- if(touchX===null)return;
- var dx=e.changedTouches[0].clientX-touchX;touchX=null;
- if(anyModalOpen())return;
- if(Math.abs(dx)>70)go(idx+(dx<0?1:-1));
-},{passive:true});
+/* 停用滑動翻頁（iPad 防誤觸）：觸控滑動只做頁內捲動，翻頁僅靠上一頁／下一頁按鈕（鍵盤方向鍵保留給講者） */
 
 document.getElementById("notesBtn").addEventListener("click",function(){notes.classList.toggle("open");});
 document.getElementById("themeBtn").addEventListener("click",function(){document.body.classList.toggle("light");});
