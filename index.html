@@ -661,6 +661,15 @@ figure img{height:auto;max-height:420px}
 .qr-row-2 .qr-card img{width:min(300px,78vw)}
 }
 @media print{.qr-card-hero img{width:min(512px,100%)}}
+/* 第 5 頁邀請碼：「卡住先舉手」下方，粗體等寬大字方便抄寫 */
+.invite-codes{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.invite-label{font-size:24px;font-weight:800;letter-spacing:.08em;color:var(--warm)}
+.invite-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:34px;font-weight:700;line-height:1.2;letter-spacing:.14em;color:var(--ink);background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:6px 14px 6px calc(14px + .14em)}
+@media (max-aspect-ratio:23/20){
+.invite-codes{margin-top:16px;gap:10px 12px}
+.invite-label{font-size:20px}
+.invite-code{font-size:29px;padding:5px 12px 5px calc(12px + .14em)}
+}
 /* 第 10 頁介面導覽：左側兩張 iPad 真實截圖上下排列，完整呈現不裁切 */
 .ui-shots{display:flex;flex-direction:column;align-items:center;gap:14px}
 .ui-shots figcaption{align-self:stretch;margin-top:0}
@@ -1171,7 +1180,7 @@ body.light .timer-capsule{background:color-mix(in srgb,#ffffff 86%,transparent);
 </table>
 </section>
 
-<section class="slide sparse" data-note="掃 QR 進場 6 分鐘：投影幕停在這頁讓老師掃。學校 iPad 不能裝 App 的直接用 Safari 開 muse.ai，不要卡在安裝。提醒認明 Muse from Meta、開發者 Meta Platforms, Inc.。在自己 iPad 看簡報的老師點按鈕開啟。登入後接第 6、7 頁先學 iPad 操作（小技巧＋四個常用動作），再進二登設定認識 Muse。">
+<section class="slide sparse" data-note="掃 QR 進場 6 分鐘：投影幕停在這頁讓老師掃。學校 iPad 不能裝 App 的直接用 Safari 開 muse.ai，不要卡在安裝。提醒認明 Muse from Meta、開發者 Meta Platforms, Inc.。在自己 iPad 看簡報的老師點按鈕開啟。登入後接第 6、7 頁先學 iPad 操作（小技巧＋四個常用動作），再進二登設定認識 Muse。需要邀請碼的老師用右下角這兩組（WZIFME、IJ7GU0）。">
 <div class="meta"><span class="tag time">6 分鐘</span><span class="tag stage">一掃進場</span></div>
 <h2><span class="tseg">掃 QR 進場：</span><span class="tseg">App／網頁雙軌</span></h2>
 <p class="lede">兩條路都可以，選你 iPad 能走的那條，不要讓安裝卡住全場。</p>
@@ -1192,6 +1201,7 @@ body.light .timer-capsule{background:color-mix(in srgb,#ffffff 86%,transparent);
 <li>登入後先停在聊天畫面，接著一起學 iPad 操作，再認識介面。</li>
 </ul>
 <div class="callout">卡住先舉手：登入、Apple ID、網路問題都可以在中場檢查點一起排解。</div>
+<div class="invite-codes"><span class="invite-label">邀請碼</span><code class="invite-code">WZIFME</code><code class="invite-code">IJ7GU0</code></div>
 </div>
 </div>
 </section>
